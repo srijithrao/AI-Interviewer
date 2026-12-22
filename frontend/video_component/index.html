@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>AI Interviewer microphone</title>
+  <style>
+    body { font-family: system-ui, sans-serif; padding: 12px; }
+    button { padding: 8px 12px; }
+    #status { margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <h3>Microphone check</h3>
+  <button id="check" type="button">Enable microphone</button>
+  <div id="status" role="status">Microphone not checked</div>
+  <script>
+    document.getElementById("check").addEventListener("click", async () => {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({audio: true});
+        stream.getTracks().forEach(track => track.stop());
+        document.getElementById("status").textContent = "Microphone enabled";
+      } catch (error) {
+        document.getElementById("status").textContent = "Microphone denied; text mode remains available";
+      }
+    });
+  </script>
+</body>
+</html>

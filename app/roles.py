@@ -1,0 +1,47 @@
+TECH_ROLES = (
+    "Software Engineer",
+    "Software Developer",
+    "Frontend Developer",
+    "Backend Developer",
+    "Full-Stack Developer",
+    "Web Developer",
+    "Mobile App Developer",
+    "iOS Developer",
+    "Android Developer",
+    "Data Analyst",
+    "Business Intelligence Analyst",
+    "Data Engineer",
+    "Data Platform Engineer",
+    "Data Scientist",
+    "Machine Learning Engineer",
+    "AI Engineer",
+    "Generative AI Engineer",
+    "MLOps Engineer",
+    "DevOps Engineer",
+    "Site Reliability Engineer",
+    "Cloud Engineer",
+    "Cloud Security Engineer",
+    "Platform Engineer",
+    "Cybersecurity Analyst",
+    "Security Engineer",
+    "Application Security Engineer",
+    "Quality Assurance Engineer",
+    "QA Automation Engineer",
+    "Software Test Engineer",
+    "Product Manager (Technical)",
+    "UX/UI Designer",
+    "Solutions Architect",
+    "Database Administrator",
+    "Network Engineer",
+    "Systems Administrator",
+    "Embedded Systems Engineer",
+    "Blockchain Developer",
+    "Technical Support Engineer",
+    "Business Analyst (Technology)",
+)
+
+_TECH_ROLE_BY_CASEFOLD = {role.casefold(): role for role in TECH_ROLES}
+
+
+def canonical_tech_role(value: str) -> str | None:
+    return _TECH_ROLE_BY_CASEFOLD.get(value.strip().casefold())
