@@ -2,7 +2,7 @@ import io
 import pymupdf
 import pytest
 import httpx
-from groq import APIStatusError, RateLimitError
+from groq import APIStatusError, AuthenticationError, RateLimitError
 from sqlalchemy import create_engine
 from sqlalchemy.pool import StaticPool
 from fastapi.testclient import TestClient
@@ -433,3 +433,20 @@ def test_invalid_groq_json_error_is_explained():
 
     assert translated.status_code == 502
     assert "valid resume summary" in translated.detail
+
+
+def test_groq_authentication_error_points_to_service_environment():
+    request = httpx.Request("POST", "https://api.groq.com/openai/v1/chat/completions")
+    response = httpx.Response(401, request=request)
+    error = AuthenticationError(
+        "Synthetic authentication failure",
+        response=response,
+        body={"error": {"code": "invalid_api_key"}},
+    )
+
+    translated = routes.resume_extraction_error(error)
+
+    assert translated.status_code == 503
+    assert "GROQ_API_KEY" in translated.detail
+    assert "service environment" in translated.detail
+    assert ".env" not in translated.detail

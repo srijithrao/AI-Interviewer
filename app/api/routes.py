@@ -143,7 +143,10 @@ def resume_extraction_error(exc: Exception) -> HTTPException:
             headers=headers,
         )
     if isinstance(exc, AuthenticationError):
-        return HTTPException(503, "Groq authentication failed. Check GROQ_API_KEY in your local .env file.")
+        return HTTPException(
+            503,
+            "Groq authentication failed. Verify GROQ_API_KEY is valid and set in the service environment.",
+        )
     if isinstance(exc, NotFoundError):
         return HTTPException(503, "The configured Groq model is unavailable. Check GROQ_MODEL for your account.")
     if isinstance(exc, APITimeoutError):
