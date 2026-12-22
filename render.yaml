@@ -36,6 +36,6 @@ services:
       - key: PYTHON_VERSION
         value: 3.13.5
       - key: AI_INTERVIEWER_API_URL
-        value: https://ai-interviewer-api.onrender.com
+        value: https://ai-interviewer-api-qqxj.onrender.com
       - key: BEYOND_PRESENCE_AGENT_ID
         value: 2b7d2da8-dc9b-4a26-852b-1088ea3205b9
